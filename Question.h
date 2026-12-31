@@ -18,6 +18,12 @@ private:
 public:
     Question() {
         id = 0;
+        category = "";
+        difficulty = "";
+        text = "";
+        for (int i = 0; i < 4; i++) {
+            options[i] = "";
+        }
         correctOption = 'A';
     }
 
@@ -33,13 +39,20 @@ public:
         correctOption = correct;
     }
 
-    int getId() { return id; }
-    string getCategory() { return category; }
-    string getDifficulty() { return difficulty; }
-    string getText() { return text; }
-    char getCorrectOption() { return correctOption; }
+    int getId() const { return id; }
+    string getCategory() const { return category; }
+    string getDifficulty() const { return difficulty; }
+    string getText() const { return text; }
+    string getOption(int index) const {
+        if (index >= 0 && index < 4) {
+            return options[index];
+        }
+        return "";
+    }
+    char getCorrectOption() const { return correctOption; }
 
-    void display() {
+    void display() const {
+        cout << "[ID: " << id << " | " << category << " | " << difficulty << "]\n";
         cout << text << endl;
         cout << "A. " << options[0] << endl;
         cout << "B. " << options[1] << endl;
